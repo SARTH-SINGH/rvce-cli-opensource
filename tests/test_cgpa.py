@@ -13,7 +13,9 @@ def test_calculate_cgpa(sgpas, expected):
     assert str(calculate_cgpa(sgpas)) == expected
 
 
-@pytest.mark.parametrize("bad", [[], [-1], [10.1], [8, 15], [float("nan")]])
+@pytest.mark.parametrize(
+    "bad", [[], [-1], [10.1], [8, 15], [float("nan")], [float("inf")], [float("-inf")]]
+)
 def test_invalid_input_raises(bad):
     with pytest.raises(ValueError):
         calculate_cgpa(bad)
@@ -23,6 +25,13 @@ def test_cli():
     result = CliRunner().invoke(app, ["cgpa", "--sgpa", "8.4", "9.1", "8.7", "8.9"])
     assert result.exit_code == 0
     assert "CGPA: 8.78" in result.output
+
+
+@pytest.mark.parametrize("bad_value", ["nan", "inf", "-inf"])
+def test_cli_rejects_non_finite_values(bad_value):
+    result = CliRunner().invoke(app, ["cgpa", "--sgpa", bad_value])
+    assert result.exit_code == 1
+    assert "between 0 and 10" in result.output
 
 
 def test_cli_error():
