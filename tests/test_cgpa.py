@@ -29,7 +29,12 @@ def test_cli():
 
 @pytest.mark.parametrize("bad_value", ["nan", "inf", "-inf"])
 def test_cli_rejects_non_finite_values(bad_value):
-    result = CliRunner().invoke(app, ["cgpa", "--sgpa", bad_value])
+    args = ["cgpa", "--sgpa", "--", bad_value] if bad_value.startswith("-") else [
+        "cgpa",
+        "--sgpa",
+        bad_value,
+    ]
+    result = CliRunner().invoke(app, args)
     assert result.exit_code == 1
     assert "between 0 and 10" in result.output
 
