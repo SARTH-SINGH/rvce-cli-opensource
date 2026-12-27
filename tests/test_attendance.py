@@ -45,6 +45,15 @@ def test_cli_error():
     assert "greater than 0" in result.output
 
 
+def test_cli_hundred_percent_no_longer_possible():
+    result = CliRunner().invoke(
+        app,
+        ["attendance", "--attended", "9", "--total", "10", "--target", "100"],
+    )
+    assert result.exit_code == 1
+    assert "no longer possible" in result.output
+
+
 def test_cli_singular_class():
     result = CliRunner().invoke(
         app, ["attendance", "--attended", "16", "--total", "19"]
