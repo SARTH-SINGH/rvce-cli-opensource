@@ -90,8 +90,7 @@ def forecast(
         print(best + f"[red]{target}% is out of reach.[/red]")
     elif res.must_attend == 0:
         print(
-            best
-            + "[green]You are already safe — you can skip all "
+            best + "[green]You are already safe — you can skip all "
             f"{remaining} remaining classes.[/green]"
         )
     else:
