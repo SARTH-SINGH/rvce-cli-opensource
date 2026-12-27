@@ -1,6 +1,7 @@
 import json
 
 import pytest
+from rich.text import Text
 from typer.testing import CliRunner
 
 from rvce_cli.commands.cgpa import calculate_cgpa
@@ -73,13 +74,13 @@ def test_cli_negative_values_show_range_error(args):
 def test_cli_unknown_option_still_errors():
     result = CliRunner().invoke(app, ["cgpa", "--sgap", "8"])
     assert result.exit_code == 2
-    assert "No such option: --sgap" in result.output
+    assert "No such option: --sgap" in Text.from_ansi(result.output).plain
 
 
 def test_cli_help_still_works():
     result = CliRunner().invoke(app, ["cgpa", "--help"])
     assert result.exit_code == 0
-    assert "--sgpa" in result.output
+    assert "--sgpa" in Text.from_ansi(result.output).plain
 
 
 @pytest.mark.parametrize(
