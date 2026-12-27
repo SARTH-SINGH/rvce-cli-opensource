@@ -91,7 +91,8 @@ def forecast(
     elif res.must_attend == 0:
         print(
             best
-            + f"[green]You are already safe — you can skip all {remaining} remaining classes.[/green]"
+            + "[green]You are already safe — you can skip all "
+            f"{remaining} remaining classes.[/green]"
         )
     else:
         noun = "class" if res.must_attend == 1 else "classes"
