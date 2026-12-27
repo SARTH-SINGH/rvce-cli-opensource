@@ -26,6 +26,13 @@ def test_top_level_help_lists_every_command():
         assert command in result.output
 
 
+def test_no_args_shows_help():
+    result = CliRunner().invoke(app, [])
+    output = Text.from_ansi(result.output).plain
+    assert "Usage:" in output
+    assert "attendance" in output
+
+
 @patch("rvce_cli.commands.contests.HTTPSConnection")
 def test_contests_upcoming(connection):
     now = 1735686000
