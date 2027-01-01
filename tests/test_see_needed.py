@@ -15,6 +15,7 @@ from rvce_cli.main import app
         (45, 40, None, -10),  # already reached
         (45, 40, 35, 35),  # min_see floor applied
         (40, 60.2, None, 41),  # rounds up to whole SEE mark
+        (35.4, 75.4, None, 80),  # avoids float precision over-rounding (#142)
     ],
 )
 def test_calculate_see_needed(cie, target, min_see, expected):
@@ -52,3 +53,15 @@ def test_cli_outputs():
     )
     assert floor.exit_code == 0
     assert json.loads(floor.output)["see_needed"] == 35
+
+    decimal_ok = CliRunner().invoke(
+        app, ["see-needed", "--cie", "35.4", "--target", "75.4"]
+    )
+    assert decimal_ok.exit_code == 0
+    assert "80/100" in decimal_ok.output
+
+    decimal_json = CliRunner().invoke(
+        app, ["see-needed", "--cie", "35.4", "--target", "75.4", "--json"]
+    )
+    assert decimal_json.exit_code == 0
+    assert json.loads(decimal_json.output)["see_needed"] == 80

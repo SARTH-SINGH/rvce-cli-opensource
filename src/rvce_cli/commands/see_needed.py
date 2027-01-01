@@ -2,6 +2,7 @@
 
 import json
 import math
+from decimal import Decimal
 
 import typer
 from rich import print
@@ -25,10 +26,10 @@ def calculate_see_needed(
     if min_see is not None and not 0 <= min_see <= 100:
         raise ValueError("Minimum SEE marks must be between 0 and 100")
 
-    raw_needed = (target - cie) * 2
+    raw_needed = (Decimal(str(target)) - Decimal(str(cie))) * 2
     needed = math.ceil(raw_needed)
     if min_see is not None:
-        needed = max(needed, math.ceil(min_see))
+        needed = max(needed, math.ceil(Decimal(str(min_see))))
     return needed
 
 
